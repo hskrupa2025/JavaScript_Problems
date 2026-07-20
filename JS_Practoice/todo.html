@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Todo List</h1>
+
+    <p id="allTasks"></p>
+
+    <p id="remainingTasks"></p>
+
+    <script>
+      let todos = [];
+
+      
+      for (let i = 0; i < 3; i++) {
+        let task = prompt("Enter Task");
+
+        todos.push(task);
+      }
+
+      
+      let all = "All Tasks:<br>";
+
+      for (let i = 0; i < todos.length; i++) {
+        all += todos[i] + "<br>";
+      }
+
+      document.getElementById("allTasks").innerHTML = all;
+
+      
+      let index = Number(prompt("Enter Index to Remove"));
+
+      todos.splice(index, 1);
+
+      
+      let remaining = "Remaining Tasks:<br>";
+
+      for (let i = 0; i < todos.length; i++) {
+        remaining += todos[i] + "<br>";
+      }
+
+      document.getElementById("remainingTasks").innerHTML = remaining;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <body>
+    <input type="text" id="city" placeholder="Enter City" />
+
+    <button onclick="weather()">Get Weather</button>
+
+    <p id="result"></p>
+
+    <script>
+      async function weather() {
+        let city = document.getElementById("city").value;
+
+        
+        let apiKey = "831adbb617544437bc535745261405";
+
+        
+        let url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
+
+        try {
+          let response = await fetch(url);
+
+          let data = await response.json();
+
+        
+          if (data.error) {
+            document.getElementById("result").innerText = "City not found";
+
+            return;
+          }
+
+          document.getElementById("result").innerText =
+            "Temperature: " +
+            data.current.temp_c +
+            "°C | Weather: " +
+            data.current.condition.text +
+            " | Humidity: " +
+            data.current.humidity +
+            "%";
+        } catch (error) {
+          document.getElementById("result").innerText = "Error getting weather";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Shopping Cart</h1>
+
+    <p id="output"></p>
+
+    <script>
+      let prices = [];
+
+      for (let i = 0; i < 4; i++) {
+        let price = Number(prompt("Enter Price"));
+
+        prices.push(price);
+      }
+
+      let total = prices.reduce((a, b) => a + b);
+
+      if (total > 5000) {
+        total = total - total * 0.1;
+      }
+
+      document.getElementById("output").innerText = "Final Amount: ₹" + total;
+    </script>
+  </body>
+</html>

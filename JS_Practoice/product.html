@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Filtered Products</h1>
+
+    <p id="result"></p>
+
+    <script>
+      let products = [
+        { name: "Mobile", category: "electronics", price: 40000 },
+
+        { name: "Laptop", category: "electronics", price: 50000 },
+
+        { name: "Shirt", category: "clothing", price: 1000 },
+      ];
+
+      let result = products.filter(function (product) {
+        return product.category == "electronics";
+      });
+
+      let output = "";
+
+      for (let i = 0; i < result.length; i++) {
+        output += result[i].name + " - ₹" + result[i].price + "<br>";
+      }
+
+      document.getElementById("result").innerHTML = output;
+    </script>
+  </body>
+</html>

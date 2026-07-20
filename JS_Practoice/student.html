@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Student Grade Calculator</h1>
+
+    <p id="result"></p>
+
+    <script>
+      let marks = [];
+
+      for (let i = 0; i < 5; i++) {
+        let mark = Number(prompt("Enter Mark"));
+
+        marks.push(mark);
+      }
+
+      let total = 0;
+
+      for (let i = 0; i < marks.length; i++) {
+        total = total + marks[i];
+      }
+
+      let average = total / marks.length;
+
+      let grade = "";
+
+      if (average > 75) {
+        grade = "Distinction";
+      } else if (average > 60) {
+        grade = "First Class";
+      } else if (average > 40) {
+        grade = "Pass";
+      } else {
+        grade = "better luck next time!";
+      }
+
+      document.getElementById("result").innerText =
+        "Total: " + total + "\nAverage: " + average + "\nResult: " + grade;
+    </script>
+  </body>
+</html>

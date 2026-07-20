@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Counter</title>
+  </head>
+
+  <body>
+    <textarea id="text" rows="5" cols="29"></textarea>
+
+    <p id="count">Characters: 0</p>
+
+    <script>
+      let textarea = document.getElementById("text");
+
+      let count = document.getElementById("count");
+
+      textarea.addEventListener("input", function () {
+        let length = textarea.value.length;
+
+        count.innerText = "Characters: " + length;
+
+        if (length > 100) {
+          textarea.style.color = "red";
+        } else {
+          textarea.style.color = "black";
+        }
+      });
+    </script>
+  </body>
+</html>
